@@ -8,43 +8,46 @@ The HTML comments are prompts for you; delete each one as you fill its section i
 
 ## What this is
 
-<!-- Two or three sentences: what the app does, who it's for, which phase it's in. -->
+Offline-first feeding tracker for leopard geckos: log feeder insects, quantities
+and supplements per day, shown on a day/week/month calendar.
+Phase 1 = .NET MAUI app (Android primary, Windows for dev). Phase 2 = optional
+self-hosted server (REST API, sync/backup, local AI care assistant).
 
 ## Project layout
 
-<!-- One line per project or important folder: what lives there and what must NOT live there. -->
-
-- `src/LizardWizard.Shared/` —
-- `src/LizardWizard.App/` —
+- `src/LizardWizard.Shared/` — plain net10.0 library: domain models, business
+  logic, interfaces. NO MAUI references (the Phase 2 server will reuse it).
+- `src/LizardWizard.App/` — .NET MAUI UI: pages, view models, platform code,
+  storage implementation.
+- `tests/` — xUnit tests for Shared (not created yet).
 
 ## Commands
 
-<!-- Exact commands, copy-pasteable. An assistant uses these to check its own work. -->
-
-- Build:
-- Test:
-- Run (Windows):
-- Run (Android):
+- Build: `dotnet build`
+- Test: `dotnet test`
+- Run (Windows): `dotnet build src/LizardWizard.App -t:Run -f net10.0-windows10.0.19041.0`
+- Run (Android): `dotnet build src/LizardWizard.App -t:Run -f net10.0-android`
+  (emulator running or device connected)
 
 ## Architecture rules
 
-<!-- Decisions that are already made and shouldn't be re-argued. Say why in a few words.
-     e.g. where business logic goes, how data is stored, how the UI talks to it. -->
-
--
+- MVVM. Pages hold no logic; view models live in App, logic lives in Shared.
+- Dependencies point one way: App → Shared, never the reverse.
+- Register services in `MauiProgram.cs` and use constructor injection.
+- Storage sits behind an interface in Shared (e.g. `IFeedingRepository`) so the
+  Phase 2 sync can slot in without touching UI.
 
 ## Data conventions
 
-<!-- Rules every model/table follows, e.g. id type, timestamps, deletes, naming. -->
-
--
+- Local storage: SQLite (TODO: pick sqlite-net-pcl or EF Core).
+- IDs are GUIDs, not auto-increment ints (needed for Phase 2 sync).
+- Every entity has `CreatedAtUtc` / `UpdatedAtUtc`; deletes are soft (`IsDeleted`).
+- A feeding "day" is a `DateOnly` in the user's local time; timestamps are UTC.
+- Quantities are integers with an explicit insect type, no free text.
 
 ## Code style
 
-<!-- Only where you differ from C# defaults, or have a firm preference
-     (naming, nullable, async, MVVM patterns, comments). -->
-
--
+- File-scoped namespaces, nullable enabled, async all the way (no `.Result` / `.Wait()`).
 
 ## Workflow
 
@@ -55,17 +58,19 @@ The HTML comments are prompts for you; delete each one as you fill its section i
 
 ## Do not
 
-<!-- Hard limits: files never to touch or commit (keystore, secrets),
-     packages not to add without asking, things not to refactor. -->
-
--
+- Add MAUI or platform packages to Shared.
+- Add network calls in Phase 1. The app must work fully offline.
+- Change `ApplicationId` once it's set (Android treats it as a new app and the data is lost).
+- Commit signing keystores or secrets.
 
 ## Current focus
 
-<!-- What is being worked on right now and what is explicitly out of scope.
-     Update this as you move through the roadmap. -->
+Phase 1: data model + local storage, then calendar views.
+Out of scope for now: server, sync, AI assistant, iOS/Mac.
 
 ## Domain notes
 
-<!-- Gecko-care terms and rules an assistant would otherwise get wrong:
-     feeder types, supplement schedules, units. -->
+- Common feeders: crickets, dubia roaches, mealworms, superworms, waxworms (treat only).
+- Supplements: calcium with D3, calcium without D3, multivitamin; the dusting
+  schedule varies by age.
+- Juveniles feed daily, adults every 2–3 days (TODO: confirm against your care guide).
