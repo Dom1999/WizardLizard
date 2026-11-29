@@ -12,6 +12,7 @@ supplements you used, and see it all on a calendar.
 - Log feeder insects and quantities per day
 - Log supplements (calcium, multivitamins, and so on)
 - Works fully offline; data is stored on the phone
+- Local data storage
 
 **Phase 2: optional home server (planned)**
 - Sync and back up data to a server running on your own PC
