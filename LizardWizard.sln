@@ -3,9 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.13.12412.241 insiders
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LizardWizard.Shared", "LizardWizard.Shared\LizardWizard.Shared.csproj", "{7D327AEA-A845-43A9-B8B5-3405A21BCB13}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LizardWizard.Shared", "src\LizardWizard.Shared\LizardWizard.Shared.csproj", "{7D327AEA-A845-43A9-B8B5-3405A21BCB13}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LizardWizard.App", "LizardWizard.App\LizardWizard.App.csproj", "{741DA62F-D356-4F99-8BC4-1D379C902652}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LizardWizard.App", "src\LizardWizard.App\LizardWizard.App.csproj", "{741DA62F-D356-4F99-8BC4-1D379C902652}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{A111D22B-8DBF-4FD8-9A06-1F29A4E9CE0E}"
 EndProject
