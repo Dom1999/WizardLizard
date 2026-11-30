@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35570832/README.md)
 # LizardWizard
 
 A feeding tracker for leopard geckos. Log what you fed, how much, and which
