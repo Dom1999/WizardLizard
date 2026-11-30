@@ -54,7 +54,9 @@ self-hosted server (REST API, sync/backup, local AI care assistant).
 <!-- How you want changes made: branch naming, commit size and message style,
      when to ask before acting, what "done" means (builds, tests pass, ...). -->
 
--
+- Do not commit anything and/or push any changes yourself
+- Do not Modify SQL database without approval
+- When updating data in "src/LizardWizard.Shared/" recomend tests to be added
 
 ## Do not
 
