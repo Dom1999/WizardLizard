@@ -8,10 +8,14 @@ The HTML comments are prompts for you; delete each one as you fill its section i
 
 ## What this is
 
-Offline-first feeding tracker for leopard geckos: log feeder insects, quantities
-and supplements per day, shown on a day/week/month calendar.
+Offline-first care tracker for leopard geckos and bearded dragons: reptile
+profiles, feeding (with supplements), weight and poop logs, and optional
+schedules, shown on a day/week/month calendar.
 Phase 1 = .NET MAUI app (Android primary, Windows for dev). Phase 2 = optional
 self-hosted server (REST API, sync/backup, local AI care assistant).
+
+**Design:** `docs/data-model.md` defines the data model and behaviour. Read it
+before changing models, storage or schedule logic, and update it when a decision changes.
 
 ## Project layout
 
@@ -19,7 +23,8 @@ self-hosted server (REST API, sync/backup, local AI care assistant).
   logic, interfaces. NO MAUI references (the Phase 2 server will reuse it).
 - `src/LizardWizard.App/` — .NET MAUI UI: pages, view models, platform code,
   storage implementation.
-- `tests/` — xUnit tests for Shared (not created yet).
+- `tests/LizardWizard.Shared.Tests/` — xUnit tests for Shared.
+- `docs/` — design documents.
 
 ## Commands
 
@@ -39,11 +44,14 @@ self-hosted server (REST API, sync/backup, local AI care assistant).
 
 ## Data conventions
 
-- Local storage: SQLite (TODO: pick sqlite-net-pcl or EF Core).
+- Local storage: SQLite via sqlite-net-pcl (App only). Models in Shared are plain domain classes; App has separate storage classes and maps between them.
 - IDs are GUIDs, not auto-increment ints (needed for Phase 2 sync).
 - Every entity has `CreatedAtUtc` / `UpdatedAtUtc`; deletes are soft (`IsDeleted`).
-- A feeding "day" is a `DateOnly` in the user's local time; timestamps are UTC.
-- Quantities are integers with an explicit insect type, no free text.
+- Log and schedule dates are `DateOnly` in the user's local time; timestamps are UTC.
+- Foods and supplements are picked from catalogs, no free text. Food quantities are optional integers.
+- Weight is stored as integer milligrams.
+- Enum values are explicit and never changed or reused.
+- Logs and schedules are separate: no stored link between a log entry and a scheduled item.
 
 ## Code style
 
@@ -67,12 +75,17 @@ self-hosted server (REST API, sync/backup, local AI care assistant).
 
 ## Current focus
 
-Phase 1: data model + local storage, then calendar views.
-Out of scope for now: server, sync, AI assistant, iOS/Mac.
+Phase 1, following the build order in `docs/data-model.md`: profiles and notes,
+feeding, weight and poop, calendar, schedules, notifications.
+Out of scope for now: server, sync, AI assistant, iOS/Mac, and everything listed
+as deferred in the design document.
 
 ## Domain notes
 
 - Common feeders: crickets, dubia roaches, mealworms, superworms, waxworms (treat only).
-- Supplements: calcium with D3, calcium without D3, multivitamin; the dusting
-  schedule varies by age.
-- Juveniles feed daily, adults every 2–3 days (TODO: confirm against your care guide).
+  Bearded dragons also eat leafy greens, vegetables and fruit.
+- Supplements: calcium with D3, calcium without D3, multivitamin, multivitamin with D3;
+  the dusting schedule varies by age.
+- Users set their own schedules; the app gives no dosing advice.
+- Leopard geckos: juveniles feed daily, adults every 2–3 days (TODO: confirm against your care guide).
+- Life stage age limits in the design document are unchecked placeholders (TODO: confirm).
