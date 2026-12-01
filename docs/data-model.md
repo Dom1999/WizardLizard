@@ -43,10 +43,10 @@ Every record has `Id` (GUID), `CreatedAtUtc`, `UpdatedAtUtc` and `IsDeleted`.
 | Species | yes | Leopard gecko, Bearded dragon |
 | Sex | yes | Unknown (default), Male, Female |
 | BirthDate | no | date |
-| BirthDatePrecision | with BirthDate | Exact, Month, Year, Estimated |
+| BirthDatePrecision | with BirthDate | Exact, Month, Year |
 | LifeStage | no | Baby, Juvenile, Adult |
 | LifeStageSetOn | with LifeStage | date |
-| Status | yes | Active (default), Deceased, Rehomed |
+| Status | yes | Alive (default), Deceased, Rehomed |
 | StatusChangedOn | no | date |
 | Image | no | file name |
 | Morph | no | text |
@@ -55,6 +55,10 @@ Every record has `Id` (GUID), `CreatedAtUtc`, `UpdatedAtUtc` and `IsDeleted`.
 Rules:
 
 - A profile can hold a birth date, a life stage, or neither.
+- Birth date precision says how the date was entered:
+  - Exact: the actual birth date.
+  - Month: an age in months ("about 4 months old"). Stored as today minus that many months, on the 1st.
+  - Year: an age in years ("about 3 years old"). Stored as today minus that many years, on 1 January.
 - A birth date shows the age, and the life stage is calculated from it using the limits below.
   The limits are rough placeholders, **not yet checked against a care guide**:
 
@@ -81,9 +85,12 @@ Notes are ordered by their timestamps. They have no tags.
 
 ### TrackingSetting
 
-One per reptile per module: `ReptileId`, `Module`, `IsEnabled`.
+At most one per reptile per module: `ReptileId`, `Module`, `IsEnabled`.
 
 - Modules: Feeding, Supplements, Weight, Poop.
+- No row means disabled. A row is created the first time a module is turned on; after that
+  `IsEnabled` is switched. `IsDeleted` is never used for this. Modules added in later versions start
+  disabled, with no migration needed.
 - Turning a module off hides it and sets an end date on its schedules. Data is kept.
 - Turning it on again starts new copies of those schedules from that day, so dates from the time it was
   off are never missed.
