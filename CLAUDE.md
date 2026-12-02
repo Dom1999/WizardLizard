@@ -30,6 +30,10 @@ before changing models, storage or schedule logic, and update it when a decision
 
 - Build: `dotnet build`
 - Test: `dotnet test`
+- Test with a failure list: `.\scripts\test.ps1` — normal `dotnet test` output, then every failure as
+  one line (`[FAILED] File.cs (assert line) - [InlineData(...)](its line) - Got: x Expected: y`) and a summary.
+  `-Filter "FullyQualifiedName~WeightConverter"` narrows the run. Keep each `[InlineData]` on one line
+  so the script can map cases to source lines.
 - Run (Windows): `dotnet build src/LizardWizard.App -t:Run -f net10.0-windows10.0.19041.0`
 - Run (Android): `dotnet build src/LizardWizard.App -t:Run -f net10.0-android`
   (emulator running or device connected)
