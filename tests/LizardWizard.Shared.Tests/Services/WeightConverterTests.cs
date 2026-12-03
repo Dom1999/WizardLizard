@@ -71,10 +71,54 @@ public class WeightConverterTests
         Assert.Equal(D(amount), WeightConverter.FromMiligrams(mg, unit));
     }
 
-    [Fact]
-    public void ToMilligrams_UnknownUnit_Throws()
+    // --- Cap at 2000 kg, and negatives become 0 ---
+
+    [Theory]
+    [InlineData("1999999999", EWeightUnit.Milligram, 1_999_999_999)]
+    [InlineData("2000000000", EWeightUnit.Milligram, 2_000_000_000)]
+    [InlineData("2000000001", EWeightUnit.Milligram, 2_000_000_000)]
+    [InlineData("2000001", EWeightUnit.Gram, 2_000_000_000)]
+    [InlineData("1999.999999", EWeightUnit.Kilogram, 1_999_999_999)]
+    [InlineData("2000", EWeightUnit.Kilogram, 2_000_000_000)]
+    [InlineData("2147.483648", EWeightUnit.Kilogram, 2_000_000_000)]  // int.MaxValue + 1
+    [InlineData("70547", EWeightUnit.Ounce, 1_999_973_807)]           // 1999973807.899...
+    [InlineData("70548", EWeightUnit.Ounce, 2_000_000_000)]
+    [InlineData("4409", EWeightUnit.Pound, 1_999_888_759)]            // 1999888759.33
+    [InlineData("4410", EWeightUnit.Pound, 2_000_000_000)]
+    public void ToMilligrams_CapsAt2000Kg(string amount, EWeightUnit unit, int expectedMg)
     {
-        Assert.Throws<ArgumentOutOfRangeException>(() => WeightConverter.ToMiligrams(1M, (EWeightUnit)99));
+        Assert.Equal(expectedMg, WeightConverter.ToMiligrams(D(amount), unit));
+    }
+
+    [Theory]
+    [InlineData(EWeightUnit.Milligram)]
+    [InlineData(EWeightUnit.Gram)]
+    [InlineData(EWeightUnit.Kilogram)]
+    [InlineData(EWeightUnit.Ounce)]
+    [InlineData(EWeightUnit.Pound)]
+    public void ToMilligrams_ExtremeAmounts_DoNotOverflow(EWeightUnit unit)
+    {
+        Assert.Equal(2_000_000_000, WeightConverter.ToMiligrams(decimal.MaxValue, unit));
+        Assert.Equal(0, WeightConverter.ToMiligrams(decimal.MinValue, unit));
+    }
+
+    [Theory]
+    [InlineData("-0.001")]
+    [InlineData("-45.5")]
+    [InlineData("-3000000")]
+    public void ToMilligrams_Negative_IsZero(string grams)
+    {
+        Assert.Equal(0, WeightConverter.ToMiligrams(D(grams), EWeightUnit.Gram));
+    }
+
+    [Theory]
+    [InlineData("-1")]
+    [InlineData("0")]
+    [InlineData("1")]
+    [InlineData("3000000000")]
+    public void ToMilligrams_UnknownUnit_Throws(string amount)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => WeightConverter.ToMiligrams(D(amount), (EWeightUnit)99));
     }
 
     [Fact]

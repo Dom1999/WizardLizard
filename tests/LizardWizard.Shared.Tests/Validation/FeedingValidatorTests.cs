@@ -153,6 +153,26 @@ public class FeedingValidatorTests
         AssertSingleError(Record(entry, [Food(entry)]), nameof(FeedingEntry.Date), "future");
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(2000)]
+    public void Note_UpToMaxLength_IsValid(int length)
+    {
+        var entry = Entry();
+        entry.Note = new string('a', length);
+
+        Assert.True(Validate(Record(entry, [Food(entry)])).IsValid);
+    }
+
+    [Fact]
+    public void Note_TooLong_Fails()
+    {
+        var entry = Entry();
+        entry.Note = new string('a', 2001);
+
+        AssertSingleError(Record(entry, [Food(entry)]), nameof(FeedingEntry.Note), "2000");
+    }
+
     // --- Outcome and lines -------------------------------------------------------
 
     [Fact]

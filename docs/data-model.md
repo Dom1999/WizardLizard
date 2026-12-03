@@ -82,6 +82,7 @@ Rules:
 | Body | yes |
 
 Notes are ordered by their timestamps. They have no tags.
+The title is at most 50 characters and the body at most 2000.
 
 ### TrackingSetting
 
@@ -94,7 +95,8 @@ At most one per reptile per module: `ReptileId`, `Module`, `IsEnabled`.
 - Turning a module off hides it and sets an end date on its schedules. Data is kept.
 - Turning it on again starts new copies of those schedules from that day, so dates from the time it was
   off are never missed.
-- Supplements depends on Feeding, because supplements are logged in feeding entries.
+- Supplements depends on Feeding, because supplements are logged in feeding entries. Supplements cannot be
+  enabled while Feeding is disabled, so turning Feeding off also turns Supplements off.
 
 ## 4. Catalogs
 
@@ -126,6 +128,8 @@ Fields: `Name`, `Unit` (Count, Portion), `IsBuiltIn`, `IsArchived`.
 This is a starter list. Every reptile sees all of it until food profiles are designed.
 
 ## 5. Logs
+
+A note on any log entry is at most 2000 characters.
 
 ### FeedingEntry
 
@@ -164,6 +168,8 @@ Fields: `ReptileId`, `Date`, `Weight` (integer milligrams), `EnteredUnit`, `Note
 - Weight is always stored in milligrams. The user picks a unit for entry, and values are converted.
 - Every weight display has a unit dropdown. It defaults to the unit of the reptile's most recently entered weight.
 - Units offered: mg, g, kg, oz, lb.
+- A weight is more than 0 and at most 2000 kg, so it always fits in a 32-bit integer.
+  On entry, anything above 2000 kg is stored as 2000 kg, and a negative weight becomes 0, which is not valid.
 
 ### PoopEntry
 

@@ -1,4 +1,5 @@
 ﻿using LizardWizard.Shared.Models;
+using LizardWizard.Shared.Validation;
 using Microsoft.VisualBasic;
 using System;
 using System.Collections.Generic;
@@ -21,6 +22,13 @@ namespace LizardWizard.Shared.Services
         public static int ToMiligrams(decimal amount, EWeightUnit unit)
         {
             decimal conversion = GetMgConversion(unit);
+
+            //Capped before multiplying, so neither decimal nor int can overflow
+            if (amount <= 0)
+                return 0;
+            if (amount >= ValidationLimits.WEIGHT_MAX_MG / conversion)
+                return ValidationLimits.WEIGHT_MAX_MG;
+
             return Decimal.ToInt32(amount * conversion);
         }
       

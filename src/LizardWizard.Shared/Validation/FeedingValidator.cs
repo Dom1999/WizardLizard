@@ -29,6 +29,11 @@ namespace LizardWizard.Shared.Validation
                 errors.Add(new ValidationError(nameof(entry.Date), "Feeding date must not be in the future."));
             }
 
+            if (entry.Note is not null && entry.Note.Length > ValidationLimits.NOTE_MAX_LENGTH)
+            {
+                errors.Add(new ValidationError(nameof(entry.Note), $"Note must not be longer than {ValidationLimits.NOTE_MAX_LENGTH} characters."));
+            }
+
             //Outcome Validation
             bool hasLines = foodLines.Count > 0 || supplementLines.Count > 0;
 
