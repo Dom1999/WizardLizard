@@ -4,7 +4,7 @@ using System.Text;
 
 namespace LizardWizard.Shared.Models
 {
-    public class Reptile : BaseEntity
+    public class ReptileProfile : BaseEntity
     {
         required public string Name {  get; set; }
 

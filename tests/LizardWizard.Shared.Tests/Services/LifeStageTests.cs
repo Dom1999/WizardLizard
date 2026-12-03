@@ -10,7 +10,7 @@ public class LifeStageTests
 
     private static readonly DateOnly Today = new(2026, 12, 3);
 
-    private static Reptile NewReptile(ESpecies species) => new()
+    private static ReptileProfile NewReptile(ESpecies species) => new()
     {
         Name = "Test",
         Species = species,
@@ -153,7 +153,7 @@ public class LifeStageTests
     // --- NeedsLifeStageConfirmation ----------------------------------------------
     // Intervals: Baby 3 months, Juvenile 6 months, Adult never.
 
-    private static Reptile ManualStage(ELifeStage? stage, string? setOn)
+    private static ReptileProfile ManualStage(ELifeStage? stage, string? setOn)
     {
         var reptile = NewReptile(ESpecies.LeopardGecko);
         reptile.LifeStage = stage;

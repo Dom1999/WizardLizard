@@ -104,7 +104,7 @@ namespace LizardWizard.Shared.Services
                 return ELifeStage.Juvenile;
         }
 
-        public static ELifeStage GetCurrentLifeStage(Reptile Reptile, DateOnly Today) 
+        public static ELifeStage GetCurrentLifeStage(ReptileProfile Reptile, DateOnly Today) 
         {
 
             if (Reptile.BirthDate is DateOnly birthDate &&
@@ -122,7 +122,7 @@ namespace LizardWizard.Shared.Services
             throw new InvalidOperationException("Reptile has neither a life stage nor a birth date or BrithDate percision.");
         }
 
-        public static bool NeedsLifeStageConfirmation(Reptile Reptile, DateOnly Today)
+        public static bool NeedsLifeStageConfirmation(ReptileProfile Reptile, DateOnly Today)
         {
             if (Reptile is null ||
                 Reptile.LifeStage is null ||
