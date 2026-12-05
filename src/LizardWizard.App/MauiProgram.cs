@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using LizardWizard.App.ViewModels;
+using LizardWizard.App.Views;
+using Microsoft.Extensions.Logging;
 
 namespace LizardWizard.App
 {
@@ -18,7 +20,8 @@ namespace LizardWizard.App
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
-
+            builder.Services.AddTransient<EntryViewModel>();
+            builder.Services.AddTransient<EntryPage>();
             return builder.Build();
         }
     }

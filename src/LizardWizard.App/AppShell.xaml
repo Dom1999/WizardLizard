@@ -3,12 +3,13 @@
     x:Class="LizardWizard.App.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:LizardWizard.App"
-    Title="LizardWizard.App">
+    xmlns:views="clr-namespace:LizardWizard.App.Views"
+    Title="Lizard Wizard"
+    FlyoutBehavior="Disabled">
 
     <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        Title="Entry"
+        ContentTemplate="{DataTemplate views:EntryPage}"
+        Route="entry" />
 
 </Shell>
