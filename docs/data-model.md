@@ -12,7 +12,8 @@ In scope:
 - Profile notes.
 - Logs: feeding (with supplements), weight, poop.
 - Schedules for feeding, supplements and weighing.
-- Calendar views: day, week and month.
+- Calendar views: day, week and month. Weeks always start on Monday (decided 2026-12-10); the
+  month view is a fixed grid of 6 weeks, padded with days from the months before and after.
 
 One reptile per enclosure. There is no enclosure entity.
 
