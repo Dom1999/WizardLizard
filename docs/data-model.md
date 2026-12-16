@@ -52,6 +52,7 @@ Every record has `Id` (GUID), `CreatedAtUtc`, `UpdatedAtUtc` and `IsDeleted`.
 | Image | no | file name |
 | Morph | no | text |
 | AcquiredDate | no | date |
+| IsFavourite | yes | false (default), true |
 
 Rules:
 
@@ -71,6 +72,7 @@ Rules:
 - A manually chosen life stage should occasionally be confirmed by the user.
 - Weight is not stored on the profile. A weight entered during setup becomes the first `WeightEntry`.
 - Deceased and rehomed reptiles leave the main list and get no notifications. History stays viewable, and scheduled dates after the status change are not counted as missed.
+- Favourites are listed first, then the rest, each in alphabetical order (decided 2026-12-16).
 - Deleting is for mistakes and hides the profile and everything attached. Status is for real life changes.
 - Dates cannot be in the future.
 

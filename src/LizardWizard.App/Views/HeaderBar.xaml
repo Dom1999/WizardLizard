@@ -8,8 +8,14 @@
     <Grid ColumnDefinitions="Auto,*" Padding="8,4"
           BackgroundColor="{StaticResource Primary}">
         <Button Grid.Column="0" Text="List"
-                Command="{Binding OpenListCommand}"
-                BackgroundColor="Transparent" TextColor="White"
-                VerticalOptions="Center" />
+        Command="{Binding ReptileList.ToggleListCommand}"
+        BackgroundColor="Transparent" TextColor="White"
+        VerticalOptions="Center">
+            <Button.Triggers>
+                <DataTrigger TargetType="Button" Binding="{Binding ReptileList.IsOpen}" Value="True">
+                    <Setter Property="Text" Value="Back" />
+                </DataTrigger>
+            </Button.Triggers>
+        </Button>
     </Grid>
 </ContentView>

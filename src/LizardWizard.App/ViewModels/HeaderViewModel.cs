@@ -1,14 +1,16 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using LizardWizard.App.Services;
 
 namespace LizardWizard.App.ViewModels
 {
     public partial class HeaderViewModel : ObservableObject
     {
-        [RelayCommand]
-        private void OpenList()
+        public ReptileListViewModel ReptileList { get; }
+
+        public HeaderViewModel(ReptileListViewModel ReptileList)
         {
-            throw new NotImplementedException();
+            this.ReptileList = ReptileList;
         }
     }
 }

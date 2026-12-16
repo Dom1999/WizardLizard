@@ -24,6 +24,7 @@ namespace LizardWizard.App
             
             builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
             builder.Services.AddSingleton<HeaderViewModel>();
+            builder.Services.AddSingleton<ReptileListViewModel>();
 
             builder.Services.AddTransient<EntryViewModel>();
             builder.Services.AddTransient<EntryPage>();

@@ -14,7 +14,10 @@
 
         <views:HeaderBar Grid.Row="0" BindingContext="{Binding Header}" />
 
-        <Grid Grid.Row="1" RowDefinitions="Auto,Auto,*" RowSpacing="8" Padding="8">
+        <!-- Clipped so the list slides out from under the header, not over it -->
+        <Grid Grid.Row="1" IsClippedToBounds="True">
+
+            <Grid RowDefinitions="Auto,Auto,*" RowSpacing="8" Padding="8">
 
             <!-- Row 0: month title and arrows -->
                 <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto">
@@ -83,5 +86,7 @@
                 </Grid>
             </Grid>
 
+            <views:ReptileListPanel BindingContext="{Binding Header.ReptileList}" />
+        </Grid>
     </Grid>
 </ContentPage>
