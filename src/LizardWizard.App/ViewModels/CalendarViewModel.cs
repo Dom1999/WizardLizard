@@ -21,16 +21,14 @@ namespace LizardWizard.App.ViewModels
 
         private static DateOnly Today => DateOnly.FromDateTime(DateTime.Now);
 
-#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
         public CalendarViewModel(HeaderViewModel Header)
-#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
         {
             this.Header = Header;
-            var month = new CalendarMonth(Today.Year, Today.Month, Today);
-            ShowMonth(month);
+            _month = new CalendarMonth(Today.Year, Today.Month, Today);
+            ShowMonth(_month);
 
             var names = CultureInfo.CurrentCulture.DateTimeFormat;
-            WeekdayNames = month.WeekdayOrder.Select(day => names.GetAbbreviatedDayName(day)).ToList();
+            WeekdayNames = _month.WeekdayOrder.Select(day => names.GetAbbreviatedDayName(day)).ToList();
         }
 
         private void ShowMonth(CalendarMonth Month)
