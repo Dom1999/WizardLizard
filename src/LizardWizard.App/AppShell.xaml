@@ -18,4 +18,5 @@
         ContentTemplate="{DataTemplate views:CalendarPage}"
         Route="{x:Static services:ScreenRoute.Calendar}" />
 
+
 </Shell>

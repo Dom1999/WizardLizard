@@ -7,10 +7,6 @@ namespace LizardWizard.App.ViewModels
 {
     public partial class CalendarViewModel : ObservableObject
     {
-        private CalendarMonth _month;
-
-        private static DateOnly Today => DateOnly.FromDateTime(DateTime.Now);
-
         [ObservableProperty]
         public partial string Title { get; private set; } = "";
 
@@ -19,11 +15,19 @@ namespace LizardWizard.App.ViewModels
 
         public IReadOnlyList<string> WeekdayNames { get; }
 
-        public CalendarViewModel()
+        public HeaderViewModel Header { get; }
+
+        private CalendarMonth _month;
+
+        private static DateOnly Today => DateOnly.FromDateTime(DateTime.Now);
+
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
+        public CalendarViewModel(HeaderViewModel Header)
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
         {
+            this.Header = Header;
             var month = new CalendarMonth(Today.Year, Today.Month, Today);
             ShowMonth(month);
-            
 
             var names = CultureInfo.CurrentCulture.DateTimeFormat;
             WeekdayNames = month.WeekdayOrder.Select(day => names.GetAbbreviatedDayName(day)).ToList();
@@ -34,11 +38,9 @@ namespace LizardWizard.App.ViewModels
             _month = Month;
             DateOnly date = new DateOnly(Month.Year, Month.Month, 1);
 
-            string s = date.ToString("MMMM yyyy");
+            this.Title = date.ToString("MMMM yyyy"); ;
 
-            this.Title = s;
-
-            Days = Month.Weeks.SelectMany(week => week).Select((day, index) =>
+            Days = _month.Weeks.SelectMany(week => week).Select((day, index) =>
             new CalendarDayItem(day, index / CalendarMonth.DAYS_IN_WEEK, index % CalendarMonth.DAYS_IN_WEEK))
                 .ToList();
         }

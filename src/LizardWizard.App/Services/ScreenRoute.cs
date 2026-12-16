@@ -5,7 +5,6 @@
         public const string Entry = "Entry";
         public const string Calendar = "Calendar";
 
-
         public static string GetAddress(EScreen Screen)
         {
             string ScreenAddress = "";

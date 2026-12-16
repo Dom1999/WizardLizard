@@ -23,6 +23,7 @@ namespace LizardWizard.App
 #endif
             
             builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
+            builder.Services.AddSingleton<HeaderViewModel>();
 
             builder.Services.AddTransient<EntryViewModel>();
             builder.Services.AddTransient<EntryPage>();
