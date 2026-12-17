@@ -291,11 +291,32 @@ the smaller of 3 and one less than the schedule's interval in days.
 - SQLite through sqlite-net-pcl, in the App project only.
 - Shared holds plain domain models. App has separate storage classes and maps between them.
 - Repositories sit behind interfaces in Shared.
-- sqlite-net-pcl is not expected to store `DateOnly` (untested). Plan: `yyyy-MM-dd` text.
+- sqlite-net-pcl cannot store `DateOnly` (tested 2026-12-16, it throws). Dates are `yyyy-MM-dd` text.
+- Timestamps are stored as .NET ticks. They are read back without their UTC marking, so the mapping has to
+  mark them as UTC again.
+- The database file is `lizardwizard.db3` in the app's private data folder.
+- Sorting by name is done in C#, because SQLite's built-in sorting only handles English letters properly.
 - Enums have explicit, never reused values.
 - A schema version number from the first release, for migrations.
 - Images are resized, copied into app storage and saved by file name.
 - Phase 2: the server gets its own database and syncs through the REST API.
+
+### Reptile table (approved 2026-12-16)
+
+| Column | Stored as | Empty allowed |
+|---|---|---|
+| Id | text (GUID), primary key | no |
+| Name | text | no |
+| Species, Status, Sex | integer (enum value) | no |
+| IsFavourite | integer (0 or 1) | no |
+| BirthDate, LifeStageSetOn, StatusChangedOn, AcquiredDate | text, `yyyy-MM-dd` | yes |
+| BirthDatePrecision, LifeStage | integer (enum value) | yes |
+| Morph, ImageFileName | text | yes |
+| CreatedAtUtc, UpdatedAtUtc | integer (ticks, UTC) | no |
+| IsDeleted | integer (0 or 1) | no |
+
+- Saving adds or updates the row and sets `UpdatedAtUtc`. Deleting only sets `IsDeleted`.
+- Loading all reptiles returns every one that is not deleted, whatever its status.
 
 ## 9. Tests to add with the Shared code
 

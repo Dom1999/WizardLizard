@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace LizardWizard.Shared.Models
+﻿namespace LizardWizard.Shared.Models
 {
     public enum ESpecies
     {

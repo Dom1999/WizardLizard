@@ -3,6 +3,8 @@
     public enum EScreen
     {
         EntryScreen,
-        CalendarScreen
+        CalendarScreen,
+        CreateReptileScreen,
+
     }
 }

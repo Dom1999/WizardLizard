@@ -4,6 +4,7 @@
     {
         public const string Entry = "Entry";
         public const string Calendar = "Calendar";
+        public const string CreateReptileScreen = "CreateReptileScreen";
 
         public static string GetAddress(EScreen Screen)
         {
@@ -15,6 +16,9 @@
                     break;
                 case EScreen.CalendarScreen:
                     ScreenAddress = Calendar;
+                    break;
+                case EScreen.CreateReptileScreen:
+                    ScreenAddress = CreateReptileScreen;
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(Screen));

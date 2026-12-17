@@ -29,5 +29,7 @@ namespace LizardWizard.Shared.Models
         public string? Morph {  get; set; }
 
         public DateOnly? AcquiredDate {  get; set; }
+
+        public bool IsFavourite { get; set; }
     }
 }
